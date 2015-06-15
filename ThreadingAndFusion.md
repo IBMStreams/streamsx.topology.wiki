@@ -10,4 +10,5 @@ the same Java thread executes x.test(), y.apply(), and z.filter(), effectively:
 See [[Stream Characteristics|Stream Characteristics]]
 
 ## Fusing
-In general try to drive fusing through logical instructions in the API.
+* In general try to drive fusing through logical directives in the API, fuse with upstream, fuse with downstream etc.
+* May want to auto-fuse in some cases, e.g. execution of a filter is auto-fused with its upstream operator, unless it is consuming multiple streams (from a TStream.union). 
