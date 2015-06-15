@@ -7,7 +7,7 @@ The general idea is that by default any application should perform well, by natu
 the same Java thread executes x.test(), y.apply(), and z.filter(), effectively:
       `if (x.test(t)) { if (z.test(y.apply(t))) { ...} }`
 
-See [[Stream Characteristics|StreamCharacteristics]]
+See [[Stream Characteristics|Stream Characteristics]]
 
 ## Fusing
 In general try to drive fusing through logical instructions in the API.
