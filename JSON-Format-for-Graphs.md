@@ -12,9 +12,9 @@ public | boolean | Is the graph public (true for top-level graphs)
 config | object | [Graph configuration object](#Graph-configuration-object) (ADD LINK)
 operators | array | Array of [Operator objects](#Operator-object) (nodes) in the graph
 
-## Graph-configuration-object
+##Graph-configuration-object
 Attribute | Type    |Value
 ----------|---------|------
-## Operator-object
+##Operator-object
 Attribute | Type    |Value
 ----------|---------|------
