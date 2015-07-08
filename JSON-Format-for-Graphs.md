@@ -9,7 +9,7 @@ Attribute | Type    |Value
 name | string | Name of the topology/graph
 namespace | string | Namespace of the topology/graph
 public | boolean | Is the graph public (true for top-level graphs)
-config | object | [Graph configuration object](#graph-configuration-object) (ADD LINK)
+config | object | [Graph configuration object](#graph-configuration-object)
 operators | array | Array of [Operator objects](#operator-object) (nodes) in the graph
 
 ## Graph configuration object
