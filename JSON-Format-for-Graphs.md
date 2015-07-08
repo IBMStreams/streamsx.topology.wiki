@@ -15,6 +15,7 @@ operators | array | Array of [Operator objects](#operator-object) (nodes) in the
 ## Graph configuration object
 Attribute | Type    |Value
 ----------|---------|------
+topology.vmArgs | array of strings | Additional Java virtual machine arguments for Java operators
 ## Operator object
 Attribute | Type    |Value
 ----------|---------|------
