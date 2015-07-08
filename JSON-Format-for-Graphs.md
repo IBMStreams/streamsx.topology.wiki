@@ -29,6 +29,7 @@ parallelInputPortName | string | partitioning port for parallel (required if par
 outputs | array | Output ports objects (optional)
 inputs | array | Input port objects (optional)
 runtime | string | Runtime for operator (if known) (optional): `spl.java` SPL Java primitive
+parameters | object | Object with key,value pairs with key being the parameter name, value is a Parameter value object
 
 ## Output Port object
 Attribute | Type    |Value
@@ -54,6 +55,10 @@ evictConfig | number | Time in milliseconds or count of tuples
 triggerPolicy | string| Trigger StreamWindow.Policy name (required if SLIDING)
 triggerConfig | number | Time in milliseconds or count of tuples
 
-
+## Parameter value object
+Attribute | Type    |Value
+----------|---------|------
+value | any | Value of the parameter
+type | string | Type of the value, in this case value will be string: `enum`, `spltype`, `attribute`.
 
 
