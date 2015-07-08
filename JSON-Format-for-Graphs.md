@@ -19,3 +19,41 @@ topology.vmArgs | array of strings | Additional Java virtual machine arguments f
 ## Operator object
 Attribute | Type    |Value
 ----------|---------|------
+name | string | name of the operator, needs to be unique within the graph
+kind | string | SPL kind of the operator
+sourcelocation | object | JSON object with information about the original source locations (optional)
+parallelOperator | boolean | True if the operator is parallelized (optional)
+width | number | width of parallel region (required if parallelOperator is true)
+partitioned | boolean | true if parallel partitioned
+parallelInputPortName | string | partitioning port for parallel (required if parallelOperator is true)
+outputs | array | Output ports objects (optional)
+inputs | array | Input port objects (optional)
+runtime | string | Runtime for operator (if known) (optional): `spl.java` SPL Java primitive
+
+## Output Port object
+Attribute | Type    |Value
+----------|---------|------
+type | string | SPL type of the output (e.g.`tuple<int32 a rstring b>`)
+name | string | name of the output port
+connections (??) | string array | Names of input ports connected to input port
+
+## Input Port object
+Attribute | Type    |Value
+----------|---------|------
+type (??) | string | SPL type of the input (e.g.`tuple<int32 a rstring b>`)
+name | string | name of the input port
+connections | string array | Names of output ports connected to input port
+window | object | Window input port object for input port (optional)
+
+## Window Input Port object
+Attribute | Type    |Value
+----------|---------|------
+type | string | StreamWindow.Type name including NOT_WINDOWED
+evictPolicy | string| Evict StreamWindow.Policy name (optional if NOT_WINDOWED)
+evictConfig | number | Time in milliseconds or count of tuples
+triggerPolicy | string| Trigger StreamWindow.Policy name (required if SLIDING)
+triggerConfig | number | Time in milliseconds or count of tuples
+
+
+
+
