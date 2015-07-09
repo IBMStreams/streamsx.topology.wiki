@@ -45,6 +45,7 @@ type (??) | string | SPL type of the input (e.g.`tuple<int32 a rstring b>`)
 name | string | name of the input port
 connections | string array | Names of output ports connected to input port
 window | object | Window input port object for input port (optional)
+queue | object | Queue input port object (optional) - not present means no input port queue
 
 ## Window Input Port object
 Attribute | Type    |Value
@@ -54,6 +55,15 @@ evictPolicy | string| Evict StreamWindow.Policy name (optional if NOT_WINDOWED)
 evictConfig | number | Time in milliseconds or count of tuples
 triggerPolicy | string| Trigger StreamWindow.Policy name (required if SLIDING)
 triggerConfig | number | Time in milliseconds or count of tuples
+
+## Queue Input Port object
+If an input port has a queue then it is also threaded. Currently only default
+queue size & number of threads (1) is supported, but future may add multi-threading
+and configurable queue size.
+
+Attribute | Type    |Value
+----------|---------|------
+functional | boolean | True if this is for a functional operator
 
 ## Parameter value object
 Attribute | Type    |Value
