@@ -56,7 +56,7 @@ Once the topology has been built, the application is submitted,
 
     val future = StreamsContextFactory.getStreamsContext("EMBEDDED").submit(topology)
 
-Here the application is submitted to run embedded, within the current JVM. This works even when the Scala application is executed using `scala`.
+Here the application is submitted to run embedded, within the current JVM. This works even when the Scala application is executed using `scala`. Streaming applications written in Scala may be submitted to any context supported by the Java Application API, including `DISTRIBUTED` to support executing using a distributed IBM Streams instance.
 ## Scala objects as tuples
 Scala objects can be used as tuples on a stream, `TStream[T]`. Like Java, the object must be serializable, so a simple example is:
 
@@ -76,3 +76,10 @@ The initial stream contains four Scala `Person` objects, which are then filtered
 Note that the Scala `List` was implicitly converted to a `java.util.List` through the set of implicit conversions provided by:
 
     import scala.collection.JavaConversions._
+## Details
+The version of Scala used is defined by the value of the environment variable SCALA_HOME.
+These libraries must be added to the Scala classpath for compilation and execution:
+* `com.ibm.streamsx.topology/lib/com.ibm.streamsx.topology.jar` - Scala & Java Application APIs for IBM Streams
+* $STREAMS_INSTALL/lib/com.ibm.streams.operator.samples.jar - IBM Streams Java Operator API and its samples
+
+When compiling with `scalac` the flag '-usemanifestcp` is required.
