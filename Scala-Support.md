@@ -51,3 +51,28 @@ An anonymous function is used to provide the functional transformation, the anon
 
 Note also that the required tuple type (Java's `Class<T>`) is defined by the Scala expression `classOf[String]`,
 equivalent to Java's `String.class`. 
+## Submitting an application
+Once the topology has been built, the application is submitted, 
+
+    val future = StreamsContextFactory.getStreamsContext("EMBEDDED").submit(topology)
+
+Here the application is submitted to run embedded, within the current JVM. This works even when the Scala application is executed using `scala`.
+## Scala objects as tuples
+Scala objects can be used as tuples on a stream, `TStream[T]`. Like Java, the object must be serializable, so a simple example is:
+
+    @SerialVersionUID(1L)
+    class Person(name: String, val age: Int)  extends Serializable {
+        override def toString() : String = name + " is " + age 
+    }
+and then a simple example of its use is:
+
+    val emma = List(new Person("Emma", 20), new Person("George", 37), new Person("Harriet", 17), new Person("Jane", 20))
+    var peopleStream = topology.constants(emma, classOf[Person])
+    peopleStream = peopleStream.filter((p : Person) => p.age >= 20)
+    var strings = StringStreams.toString(peopleStream)
+
+The initial stream contains four Scala `Person` objects, which are then filtered based upon the person's age before being converted into a stream of strings.
+
+Note that the Scala `List` was implicitly converted to a `java.util.List` through the set of implicit conversions provided by:
+
+    import scala.collection.JavaConversions._
