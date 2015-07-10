@@ -43,6 +43,9 @@ Then functional transformations are applied to the streams to implement the requ
            }
        }  , classOf[String]);
 
-Note that an anonymous function is used to provide the functional transformation, the anonymous function is implicitly converted to the required Java function class (`Function<Long,String>` in this case). This occurs because the Scala code imports `FunctionConversions` provided by `com.ibm.streamsx.topology/lib/com.ibm.streamsx.topology.jar`.
+An anonymous function is used to provide the functional transformation, the anonymous function is implicitly converted to the required Java function class (`Function<Long,String>` in this case). This occurs because the Scala code imports `FunctionConversions` provided by `com.ibm.streamsx.topology/lib/com.ibm.streamsx.topology.jar`.
 
     import com.ibm.streamsx.topology.functions.FunctionConversions._;
+
+Note also that the required tuple type (Java's `Class<T>`) is defined by the Scala expression `classOf[String]`,
+equivalent to Java's `String.class`. 
