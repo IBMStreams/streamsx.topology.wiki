@@ -77,7 +77,8 @@ Note that the Scala `List` was implicitly converted to a `java.util.List` throug
 
     import scala.collection.JavaConversions._
 ## Details
-The version of Scala used is defined by the value of the environment variable SCALA_HOME.
+The version of Scala used is defined by the value of the environment variable `SCALA_HOME`. When a IBM Streams application bundle is created, then `$SCALA_HOME/lib/scala-library.jar` is copied into the bundle for use during application execution.
+
 These libraries must be added to the Scala classpath for compilation and execution:
 * `com.ibm.streamsx.topology/lib/com.ibm.streamsx.topology.jar` - Scala & Java Application APIs for IBM Streams
 * $STREAMS_INSTALL/lib/com.ibm.streams.operator.samples.jar - IBM Streams Java Operator API and its samples
