@@ -63,7 +63,7 @@ and configurable queue size.
 
 Attribute | Type    |Value
 ----------|---------|------
-functional | boolean | True if this is for a functional operator
+functional | boolean | True if this is for a functional operator. if true then there will be a parameter queueSize for the operator (assumes a single input port at the moment).
 
 ## Parameter value object
 Attribute | Type    |Value
