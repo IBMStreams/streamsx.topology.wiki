@@ -101,6 +101,24 @@ Note:
 * The type of `strings` stream needs to be explicitly declared `TStream[String] `.
 * The Scala anonymous function is implicitly converted to `com.ibm.streams.topology.function.Function<Person,String>` using `com.ibm.streamsx.topology.functions.FunctionConversions`. 
 
+### MultiTransform
+
+Split sentences into individual words.
+
+    val source = topology.strings("mary had a little lamb",
+            "its fleece was white as snow");
+    val words : TStream[String] = source.multiTransform(
+       (s : String) =>
+            {
+               val sseq : Seq[String] = s.split(" ")
+               sseq
+            } : java.lang.Iterable[String] , classOf[String]);
+ 
+* The type of `words` stream needs to be explicitly declared `TStream[String] `.
+* The Scala anonymous function needs  to be explicitly declare its return type `java.lang.Iterable[String]`.
+* The Scala anonymous function is implicitly converted to `com.ibm.streams.topology.function.Function<String,Iterable<String>>` using `com.ibm.streamsx.topology.functions.FunctionConversions`. 
+* The Scala `Seq[String]` is implicitly converted to `java.lang.Iterable<String>` using `scala.collection.JavaConversions`.
+
 ## Details
 The version of Scala used is defined by the value of the environment variable `SCALA_HOME`. When a IBM Streams application bundle is created, then `$SCALA_HOME/lib/scala-library.jar` is copied into the bundle for use during application execution.
 
