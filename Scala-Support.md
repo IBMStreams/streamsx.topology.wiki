@@ -119,6 +119,24 @@ Split sentences into individual words.
 * The Scala anonymous function is implicitly converted to `com.ibm.streams.topology.function.Function<String,Iterable<String>>` using `com.ibm.streamsx.topology.functions.FunctionConversions`. 
 * The Scala `Seq[String]` is implicitly converted to `java.lang.Iterable<String>` using `scala.collection.JavaConversions`.
 
+### Aggregate
+From a stream of Person tuples (`TStream[Person]`) continually aggregate to find the oldest person in the last three tuples.
+
+    var characterWindow = characters.last(3);
+
+    var oldestPerson = characterWindow .aggregate((people: java.util.List[Person]) => {
+      var oldest: Person = new Person("", -1)
+      people.foreach { person =>
+        if (person.age > oldest.age)
+          oldest = person
+      }
+      oldest
+    },
+      classOf[Person])
+
+Note
+* The Scala anonymous function for aggregation needs to be explicitly declare its parameter type as the Java type `java.lang.List[Person]`.
+
 ## Details
 The version of Scala used is defined by the value of the environment variable `SCALA_HOME`. When a IBM Streams application bundle is created, then `$SCALA_HOME/lib/scala-library.jar` is copied into the bundle for use during application execution.
 
