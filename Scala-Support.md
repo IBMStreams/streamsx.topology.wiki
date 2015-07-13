@@ -76,6 +76,31 @@ The initial stream contains four Scala `Person` objects, which are then filtered
 Note that the Scala `List` was implicitly converted to a `java.util.List` through the set of implicit conversions provided by:
 
     import scala.collection.JavaConversions._
+
+## Specific functional transformations
+Examples of specific calls into the Java Application API using Scala functions.
+### Source streams / Supplier
+Create a source stream that uses a Scala `Iterable`, in this case a `List`.
+
+    val emma = List(new Person("Emma", 20), new Person("George", 37), new Person("Harriet", 17), new Person("Jane", 20))
+    val getCharacters : () => java.util.List[Person] = () =>  { emma };  
+    var characters : TStream[Person] = topology.source(getCharacters, classOf[Person])
+
+Note:
+* `getCharacters` function needs to explicitly declare its Java collection type `java.util.List[Person]`.
+* The Scala collection is implicitly converted to the Java collection using `scala.collection.JavaConversions`.
+* The type of `characters` stream needs to be explicitly declared `TStream[Person] `.
+* The Scala function `getCharacters` is implicitly converted to `com.ibm.streams.topology.function.Supplier<String>` using `com.ibm.streamsx.topology.functions.FunctionConversions`. 
+
+### Transform
+Transform a stream of `Person` into a stream of `String` using an anonymous function.
+
+    var strings : TStream[String] = peopleStream.transform((p : Person) => p.toString(), classOf[String])
+
+Note:
+* The type of `strings` stream needs to be explicitly declared `TStream[String] `.
+* The Scala anonymous function is implicitly converted to `com.ibm.streams.topology.function.Function<Person,String>` using `com.ibm.streamsx.topology.functions.FunctionConversions`. 
+
 ## Details
 The version of Scala used is defined by the value of the environment variable `SCALA_HOME`. When a IBM Streams application bundle is created, then `$SCALA_HOME/lib/scala-library.jar` is copied into the bundle for use during application execution.
 
