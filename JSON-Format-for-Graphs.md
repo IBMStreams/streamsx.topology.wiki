@@ -37,7 +37,7 @@ sourcelocation | object | Optional source code location object
 Attribute | Type    |Value
 ----------|---------|------
 type | string | SPL type of the output (e.g.`tuple<int32 a rstring b>`)
-type.java | string | Optional Java/Scala type when known.
+type.native| string | Optional Native language (Java/Scala) type when known.
 name | string | name of the output port
 connections (??) | string array | Names of input ports connected to input port
 
