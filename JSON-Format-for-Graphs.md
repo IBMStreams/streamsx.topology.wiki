@@ -16,6 +16,7 @@ operators | array | Array of [Operator objects](#operator-object) (nodes) in the
 Attribute | Type    |Value
 ----------|---------|------
 topology.vmArgs | array of strings | Additional Java virtual machine arguments for Java operators
+
 ## Operator object
 Attribute | Type    |Value
 ----------|---------|------
@@ -30,6 +31,7 @@ outputs | array | Output ports objects (optional)
 inputs | array | Input port objects (optional)
 runtime | string | Runtime for operator (if known) (optional): `spl.java` SPL Java primitive
 parameters | object | Object with key,value pairs with key being the parameter name, value is a Parameter value object
+sourcelocation | object | Optional source code location object
 
 ## Output Port object
 Attribute | Type    |Value
@@ -70,5 +72,15 @@ Attribute | Type    |Value
 ----------|---------|------
 value | any | Value of the parameter
 type | string | Type of the value, in this case value will be string: `enum`, `spltype`, `attribute`.
+
+## Source code location object
+Attribute | Type    |Value
+----------|---------|------
+file | string | Optional source file name
+class | string | Optional class name
+method | string | Optional method name (Java/scala)
+line | string | Optional line number in file
+topology.method | string | method name for the application api
+
 
 
