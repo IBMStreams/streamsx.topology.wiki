@@ -31,7 +31,7 @@ outputs | array | Output ports objects (optional)
 inputs | array | Input port objects (optional)
 runtime | string | Runtime for operator (if known) (optional): `spl.java` SPL Java primitive
 parameters | object | Object with key,value pairs with key being the parameter name, value is a Parameter value object
-fusing | object | Fusing object for placement of operator.
+config | object | Operator configuration object
 
 ## Output Port object
 Attribute | Type    |Value
@@ -82,6 +82,12 @@ class | string | Optional class name
 method | string | Optional method name (Java/scala)
 line | string | Optional line number in file
 topology.method | string | method name for the application api
+
+## Operator Fusing object
+Attribute | Type    |Value
+----------|---------|------
+streamViewability | boolean | Can the stream be viewed by external applications/admin.
+fusing | object | Fusing object for placement of operator.
 
 ## Operator Fusing object
 Attribute | Type    |Value
