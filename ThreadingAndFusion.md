@@ -27,8 +27,8 @@ At the base level stream processing is implemented by some code (a function or a
 #### Connected into Single Process
 * Goal: All connected elements are implicitly colocated in the same operating system process
 * Exceptions:
- * `s.isolate()` is handled as `s` is _disconnected from any immediate downstream element.
- * Explicitly `colocated` elements are handled as being _disconnected _from any other element they are not colocated with.
+ * `s.isolate()` is handled as `s` is _disconnected_ from any immediate downstream element.
+ * Explicitly `colocated` elements are handled as being _disconnected_ from any other element they are not colocated with.
  * Elements with resource tags are handled as being _disconnected_ from any other element with a different or empty set of resource tags. 
 
  
