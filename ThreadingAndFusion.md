@@ -21,6 +21,14 @@ At the base level stream processing is implemented by some code (a function or a
 * `TStream.isolate()` - Directs that any immediate downstream processing is in a separate process.
 * `TStream.lowLatency()` - Directs that all processing in a pipeline until `TStream.endLowLatency()` is in the same operating system process (and same thread)
 * `Placeable.colocate(...)` - Directs that specified elements must execute within the same operating system process. Note that there is no requirement that the elements are connected directly or indirectly.
-* `Placeable.addResourceTags(...)` 
+* `Placeable.addResourceTags(...)` - Directs that the processing must execute on a resource (host) that is assigned all the tags. Note that when elements are colocated then it is the union of resource tags for all elements.
+
+### Placement Strategies
+#### Connected into Single Process
+* Goal: All connected elements are implicitly colocated in the same operating system process
+* Exceptions:
+ * `s.isolate()` is handled as `s` is _disconnected from any immediate downstream element.
+ * Explicitly `colocated` elements are handled as being _disconnected _from any other element they are not colocated with.
+ * Elements with resource tags are handled as being _disconnected_ from any other element with a different or empty set of resource tags. 
 
  
