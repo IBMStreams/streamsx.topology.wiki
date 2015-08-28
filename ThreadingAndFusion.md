@@ -9,6 +9,18 @@ the same Java thread executes x.test(), y.apply(), and z.filter(), effectively:
 
 See [[Stream Characteristics|Stream Characteristics]]
 
-## Fusing
-* In general try to drive fusing through logical directives in the API, fuse with upstream, fuse with downstream etc.
-* May want to auto-fuse in some cases, e.g. execution of a filter is auto-fused with its upstream operator, unless it is consuming multiple streams (from a TStream.union). 
+## Placement of topology elements
+
+At the base level stream processing is implemented by some code (a function or an SPL operator) executing against 0-N input streams and producing 0-M output streams. The code must obviously execute within an operating system process, and thus there are two factors for deciding the mapping of code to processes.
+
+1. Placement Directives - Directives set by the application, which must be honoured in any distributed execution.
+1. Placement Strategy - Strategy for decided how the complete application is broken in operating system processes, while honouring the directives. Multiple placement strategies may exist and may be selected as submission time, thus different strategies applied to the same application may result in a different number of operating system processes.
+
+### Placement Directives
+
+* `TStream.isolate()` - Directs that any immediate downstream processing is in a separate process.
+* `TStream.lowLatency()` - Directs that all processing in a pipeline until `TStream.endLowLatency()` is in the same operating system process (and same thread)
+* `Placeable.colocate(...)` - Directs that specified elements must execute within the same operating system process. Note that there is no requirement that the elements are connected directly or indirectly.
+* `Placeable.addResourceTags(...)` 
+
+ 
