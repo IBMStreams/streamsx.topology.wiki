@@ -73,14 +73,14 @@ functional | boolean | True if this is for a functional operator. if true then t
 Attribute | Type    |Value
 ----------|---------|------
 value | any | Value of the parameter
-type | string | Type of the value, in this case value will be string: `enum`, `spltype`, `attribute`, or `submissionParameter`.
+type | string | Type of the value, in this case value will be string: `enum`, `spltype`, `attribute`, `submissionParameter`, `ustring` (an SPL ustring), or `unsigned`.  For `submissionParameter` the `value` is a SubmissionParameter.  For `ustring` the `value` is a string.  For `unsigned` the value is one of a java `Byte,Short,Integer,Long`. 
 
 ## SubmissionParameter parameter value object
 Attribute | Type    |Value
 ----------|---------|------
 name | string | The submission parameter name.
 valueClassName | string | The parameter's type / class name.  e.g., `java.lang.Integer`
-typeModifier | string | Optional modifier for valueClassName. Values are `ustring` or `unsigned`.
+typeModifier | string | Optional modifier for interpreting valueClassName. Values are `ustring` (for `valueClassName` of java `String`) or `unsigned` (for a `valueClassName` of java `Byte,Short,Integer,Long`).
 defaultValue | any | Optional default value for the parameter. The value is an instance of the class for `valueClassName`.
 
 ## Source code location object
