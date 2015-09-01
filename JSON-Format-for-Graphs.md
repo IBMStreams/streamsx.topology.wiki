@@ -11,6 +11,7 @@ namespace | string | Namespace of the topology/graph
 public | boolean | Is the graph public (true for top-level graphs)
 config | object | [Graph configuration object](#graph-configuration-object)
 operators | array | Array of [Operator objects](#operator-object) (nodes) in the graph
+parameters | object | Object with key,value pairs with key being the parameter name, value is a Parameter 
 
 ## Graph configuration object
 Attribute | Type    |Value
@@ -24,7 +25,7 @@ name | string | name of the operator, needs to be unique within the graph
 kind | string | SPL kind of the operator
 sourcelocation | object | JSON object with information about the original source locations (optional)
 parallelOperator | boolean | True if the operator is parallelized (optional)
-width | number | width of parallel region (required if parallelOperator is true)
+width | any | width of parallel region (required if parallelOperator is true). May be a number or a SubmissionParameter.
 partitioned | boolean | true if parallel partitioned
 parallelInputPortName | string | partitioning port for parallel (required if parallelOperator is true)
 outputs | array | Output ports objects (optional)
@@ -72,7 +73,15 @@ functional | boolean | True if this is for a functional operator. if true then t
 Attribute | Type    |Value
 ----------|---------|------
 value | any | Value of the parameter
-type | string | Type of the value, in this case value will be string: `enum`, `spltype`, `attribute`.
+type | string | Type of the value, in this case value will be string: `enum`, `spltype`, `attribute`, or `submissionParameter`.
+
+## SubmissionParameter parameter value object
+Attribute | Type    |Value
+----------|---------|------
+name | string | The submission parameter name.
+valueClassName | string | The parameter's type / class name.  e.g., `java.lang.Integer`
+typeModifier | string | Optional modifier for valueClassName. Values are `ustring` or `unsigned`.
+defaultValue | any | Optional default value for the parameter. The value is an instance of the class for `valueClassName`.
 
 ## Source code location object
 Attribute | Type    |Value
