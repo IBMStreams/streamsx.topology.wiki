@@ -73,13 +73,13 @@ functional | boolean | True if this is for a functional operator. if true then t
 Attribute | Type    |Value
 ----------|---------|------
 value | any | Value of the parameter
-type | string | Optional type for the value.  Present when value requires a non-default interpretation.  For a string value, type can be one of: `enum`, `spltype`, `attribute`, `ustring` (utf16).  For a `Byte,Short,Integer,Long` value, type can be `uint8,uint16,uint32,uint64` respectively.  For a object, type can be: `submissionParameter` (SubmissionParameter). 
+type | string | Optional type for the value.  Present when value requires a non-default interpretation.  For a string value, type can be one of: `enum`, `spltype`, `attribute`, `USTRING` (utf16).  For a `Byte,Short,Integer,Long` value, type can be `UINT8,UINT16,UINT32,UINT64` respectively.  For a object, type can be: `submissionParameter` (SubmissionParameter). 
 
 ## SubmissionParameter parameter value object
 Attribute | Type    |Value
 ----------|---------|------
 name | string | The submission parameter name.
-metaType | string | The type of the submission parameter.  One of: `rstring` (utf8), `ustring` (utf16), `boolean`, `float32`, `float64`, `int8`, `int16`, `int32`, `int64`, `uint8`, `uint16`, `uint32`, `uint64`.
+metaType | string | The type of the submission parameter.  One of: `RSTRING` (utf8), `USTRING` (utf16), `BOOLEAN`, `FLOAT32`, `FLOAT64`, `INT8`, `INT16`, `INT32`, `INT64`, `UINT8`, `UINT16`, `UINT32`, `UINT64`.
 defaultValue | any | Optional default value for the parameter whose type is appropriate for the metaType.
 
 ## Source code location object
