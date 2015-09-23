@@ -11,7 +11,7 @@ namespace | string | Namespace of the topology/graph
 public | boolean | Is the graph public (true for top-level graphs)
 config | object | [Graph configuration object](#graph-configuration-object)
 operators | array | Array of [Operator objects](#operator-object) (nodes) in the graph
-parameters | object | Object with key,value pairs with key being the parameter name, value is a Parameter 
+parameters | object | Object with key,value pairs with key being the parameter name, value is a Parameter
 
 ## Graph configuration object
 Attribute | Type    |Value
@@ -32,7 +32,8 @@ outputs | array | Output ports objects (optional)
 inputs | array | Input port objects (optional)
 runtime | string | Runtime for operator (if known) (optional): `spl.java` SPL Java primitive
 parameters | object | Object with key,value pairs with key being the parameter name, value is a Parameter value object
-config | object | Operator configuration object
+config | object | [Operator configuration object](#operator-configuration-object)
+lowlatency | string | Operators with the same id are part of the same low latency region and must be fused together.
 
 ## Output Port object
 Attribute | Type    |Value
@@ -73,7 +74,7 @@ functional | boolean | True if this is for a functional operator. if true then t
 Attribute | Type    |Value
 ----------|---------|------
 value | any | Value of the parameter
-type | string | Optional type for the value.  Present when value requires a non-default interpretation.  For a string value, type can be one of: `enum`, `spltype`, `attribute`, `USTRING` (utf16).  For a `Byte,Short,Integer,Long` value, type can be `UINT8,UINT16,UINT32,UINT64` respectively.  For a object, type can be: `submissionParameter` for [SubmissionParameter value](#SubmissionParameter-parameter-value-object). 
+type | string | Optional type for the value.  Present when value requires a non-default interpretation.  For a string value, type can be one of: `enum`, `spltype`, `attribute`, `USTRING` (utf16).  For a `Byte,Short,Integer,Long` value, type can be `UINT8,UINT16,UINT32,UINT64` respectively.  For a object, type can be: `submissionParameter` for [SubmissionParameter value](#submissionparameter-parameter-value-object). 
 
 ## SubmissionParameter parameter value object
 Attribute | Type    |Value
@@ -91,15 +92,17 @@ method | string | Optional method name (Java/scala)
 line | string | Optional line number in file
 topology.method | string | method name for the application api
 
-## Operator Fusing object
+## Operator Configuration object
 Attribute | Type    |Value
 ----------|---------|------
 streamViewability | boolean | Can the stream be viewed by external applications/admin.
-fusing | object | Fusing object for placement of operator.
+placement | object | [Operator placement object](#operator-placement-object)
 
-## Operator Fusing object
+## Operator Placement object
 Attribute | Type    |Value
 ----------|---------|------
-id | string | Unique identifier (within graph) of operators that have been requested to be fused together.
+explicitColocate | string | Operators with the same value must be fused together.
+isolateRegion | string | Operators with the same value are part of the same isolation region.  Operators from one region must not be fused with operators in another region.
+resourceTags | string array | The operator must be placed in a container that will be associated with a resource that has all of the specified tags.
 
 
