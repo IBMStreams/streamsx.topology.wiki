@@ -73,7 +73,7 @@ functional | boolean | True if this is for a functional operator. if true then t
 Attribute | Type    |Value
 ----------|---------|------
 value | any | Value of the parameter
-type | string | Optional type for the value.  Present when value requires a non-default interpretation.  For a string value, type can be one of: `enum`, `spltype`, `attribute`, `USTRING` (utf16).  For a `Byte,Short,Integer,Long` value, type can be `UINT8,UINT16,UINT32,UINT64` respectively.  For a object, type can be: `submissionParameter` (SubmissionParameter). 
+type | string | Optional type for the value.  Present when value requires a non-default interpretation.  For a string value, type can be one of: `enum`, `spltype`, `attribute`, `USTRING` (utf16).  For a `Byte,Short,Integer,Long` value, type can be `UINT8,UINT16,UINT32,UINT64` respectively.  For a object, type can be: `submissionParameter` for [SubmissionParameter value](#SubmissionParameter-parameter-value-object). 
 
 ## SubmissionParameter parameter value object
 Attribute | Type    |Value
