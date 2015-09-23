@@ -33,7 +33,7 @@ inputs | array | Input port objects (optional)
 runtime | string | Runtime for operator (if known) (optional): `spl.java` SPL Java primitive
 parameters | object | Object with key,value pairs with key being the parameter name, value is a Parameter value object
 config | object | [Operator configuration object](#operator-configuration-object)
-lowlatencyTag | string | Operators with the same id are part of the same low latency region and must be fused together.
+lowlatencyTag | string | Operators with the same id are part of the same low latency region and must be fused together. (optional) (pending rename to lowLatencyRegion and move to Operator Placement object)
 
 ## Output Port object
 Attribute | Type    |Value
