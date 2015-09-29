@@ -19,7 +19,7 @@ At the base level stream processing is implemented by some code (a function or a
 ### Placement Directives
 
 * `TStream.isolate()` - Directs that any immediate downstream processing is in a separate process.
-* `TStream.lowLatency()` - Directs that all processing in a pipeline until `TStream.endLowLatency()` is in the same operating system process and same thread.
+* `TStream.lowLatency()` - Directs that all processing in a pipeline until `TStream.endLowLatency()` is in the same operating system process and no threaded ports/queues are inserted. This will typically result in the processing occurring on a single thread, but non-functional operators may utilize additional threads.
 * `Placeable.colocate(...)` - Directs that specified elements must execute within the same operating system process. Note that there is no requirement that the elements are connected directly or indirectly.
   * [dlaboss] Q: given the "same thread" semantics of low latency regions, it seems like there's a place for a "colocate but not in the same thread" region concept - e.g., `stream.colocate(). ... .endColocate()...` or maybe instead `stream.lowLatency(false/*same thread*/). ... endLowLatency()`?
 * `Placeable.addResourceTags(...)` - Directs that the processing must execute on a resource (host) that is assigned all the tags. Note that when elements are colocated then it is the union of resource tags for all elements.
@@ -34,7 +34,7 @@ At the base level stream processing is implemented by some code (a function or a
 * Exceptions:
  * `s.isolate()` is handled as `s` is _disconnected_ from any immediate downstream element.
  * Explicitly `colocated` elements are handled as being _disconnected_ from any other element they are not colocated with.
-    * [dlaboss] See [issue #228](https://github.com/IBMStreams/streamsx.topology/issues/228).
+    * See [issue #228](https://github.com/IBMStreams/streamsx.topology/issues/228).
  * Elements with resource tags are handled as being _disconnected_ from any other element with a different or empty set of resource tags. 
 
  
