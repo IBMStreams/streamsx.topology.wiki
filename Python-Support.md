@@ -13,3 +13,4 @@ Possible improvements:
 * Parameters for operators
 * JSON support to tie in with `streamsx.json` and `streamsx.topology` JSON support (`rstring jsonString`).
 * Checkpoint support
+* Python 2.6+ support
