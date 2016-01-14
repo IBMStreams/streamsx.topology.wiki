@@ -22,14 +22,23 @@ Allows an application to be built using Python in a similar approach to the Java
 Initial experimental version has been released: [v1.2.0_experimental](https://github.com/IBMStreams/streamsx.topology/releases/tag/v1.2.2_experimental)
 
 Possible improvements:
+* Stateful operators using Python classes (+)
 * Intermediate tranformations such as filter & transform
 * Non-functional graph virtual operators (e.g. UDP, isolate, low latency regions)
-* Stateful operators using Python classes
 * Sample applications
 * Getting started & other documentation
-* Connectors
-* Integration with SPL, SPL tuples as Python tuples similar to Java API
+* Connectors (+)
+* Integration with SPL:
+  * SPL tuples as Python tuples similar to Java API (subscribe to an SPL Stream & process data using Python)
+  * Add SPL operators from Python topology (allows to re-use any toolkit asset)
 * Publish/Subscribe of SPL tuples
+* Fanin (out done?)
+* Windowing
+* Aggregates
+* Joins
+* Split (in Python)
+* Job submission (e.g. job name etc.)
+* Host tag/PE placement
 * ------------------------
 * Publish/Subscribe of Python tuples (how to deserialize unknown types?)
 * lamda expressions
