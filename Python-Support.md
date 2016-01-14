@@ -34,7 +34,7 @@ Possible improvements:
   * Add SPL operators from Python topology (allows to re-use any toolkit asset)
 * Publish/Subscribe of SPL tuples
 * Fanin (out done?)
-* Windowing
+* Windowing (using C++ SPL window library, storing Python references in tuple list)
 * Aggregates
 * Joins
 * Split (in Python)
