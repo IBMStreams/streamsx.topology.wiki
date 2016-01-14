@@ -23,6 +23,7 @@ Initial experimental version has been released: [v1.2.0_experimental](https://gi
 
 Possible improvements:
 * Stateful operators using Python classes (+)
+* Define module policy/importing across PEs.
 * Intermediate tranformations such as filter & transform
 * Non-functional graph virtual operators (e.g. UDP, isolate, low latency regions)
 * Sample applications
