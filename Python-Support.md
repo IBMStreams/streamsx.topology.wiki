@@ -32,7 +32,10 @@ Possible improvements:
 * Integration with SPL:
   * SPL tuples as Python tuples similar to Java API (subscribe to an SPL Stream & process data using Python)
   * Add SPL operators from Python topology (allows to re-use any toolkit asset)
-* Publish/Subscribe of SPL tuples
+* Publish/Subscribe
+  * Python tuples
+  * Common types (JSON, String, Binary) supported by streamsx.topology
+  * SPL tuples.
 * Fanin (out done?)
 * Windowing (using C++ SPL window library, storing Python references in tuple list)
 * Aggregates
