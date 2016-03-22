@@ -81,6 +81,7 @@ e) Although it doesn't affect functionality, we don't need to copy both `/tmp/a`
 f) Result: Copy entire directory of `/tmp/a` to `<applicationDirectory>/opt/python/packages`
 
 ## Example 3 - Importing module `b`
+**[Dan: This seems to be an unrealistic case, the package structure is rooted at /tmp, thus I would expect most of the packages to make that assumption. Are there any examples of people doing this?]**
 
 a) Start a new python3 command-line session in `/home/<user>`.  Append `/tmp/a` to `sys.path`.  Import `b`
 ```
@@ -105,6 +106,8 @@ d) Examine the path of package `b`
 e) Result: Copy entire directory of `/tmp/a/b` to `<applicationDirectory>/opt/python/packages`
 
 ## Example 4 - Importing modules `a` and `b`
+
+**[Dan: This seems to be an unrealistic case, the package structure is rooted at /tmp, thus I would expect most of the packages to make that assumption. Are there any examples of people doing this?]**
 
 a) Start a new python3 command-line session in `/home/<user>`.  Append both `/tmp` and `/tmp/a` to `sys.path`.  Import `a` and `b`.
 ```
