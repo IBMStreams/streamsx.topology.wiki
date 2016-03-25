@@ -1,6 +1,6 @@
 # Copying application packages
 
-## Example - Importing module `a.b.my_module`
+## Example - Importing a module inside a package
 
 Given a user-supplied function to an operation, the Python API finds the function's module by using the `__module__` attribute.  In this example, `a.b.my_module` is the function's module.  The following outlines the steps used to determine what to copy into the Streams application bundle.
 
