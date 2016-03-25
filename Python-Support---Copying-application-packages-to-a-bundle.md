@@ -1,5 +1,9 @@
 # Copying application packages
 
+## Example - Importing module `a.b.my_module`
+
+Given a user-supplied function to an operation, the Python API finds the function's module by using the `__module__` attribute.  In this example, `a.b.my_module` is the function's module.  The following outlines the steps used to determine what to copy into the Streams application bundle.
+
 Given the following structure:
 ```
 tmp/
@@ -9,10 +13,6 @@ tmp/
       __init__.py
       my_module.py  <== contains user-supplied function "my_func"
 ```
-
-## Example - Importing module `a.b.my_module`
-
-Given a user-supplied function to an operation, the Python API finds the function's module by using the `__module__` attribute.  In this example, `a.b.my_module` is the function's module.  The following outlines the steps used to determine what to copy into the Streams application bundle.
 
 a) Start a new python3 command-line session in `/home/<user>`
 
