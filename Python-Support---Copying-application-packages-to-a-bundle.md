@@ -52,6 +52,7 @@ f) We need the path of the package so we can copy it to `<applicationDirectory>/
 ```
 g) Result: Copy entire directory of `/tmp/a` to `<applicationDirectory>/opt/python/packages`
 
+**[DAN: Confirm that this results in `<applicationDirectory>/opt/python/packages/a`, that is `a` is copied (and its contents) to `<applicationDirectory>/opt/python/packages`, not just its contents.]. The use of 'of' is confusing.**
 
 ## Example 2- Importing modules inside a namespace package
 
@@ -95,3 +96,8 @@ _NamespacePath(['test_common_namespace/package1/common_namespace', 'test_common_
 ```
 
 e) Result: Copy both `test_common_namespace/package1/common_namespace` and `test_common_namespace/package2/common_namespace` to `<applicationDirectory>/opt/python/packages`
+
+[DAN: Confirm this results in: 
+* `<applicationDirectory>/opt/python/packages/common_namespace/modulep1.py`
+* `<applicationDirectory>/opt/python/packages/common_namespace/modulep2.py`
+]
