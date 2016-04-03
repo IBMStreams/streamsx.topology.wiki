@@ -50,9 +50,7 @@ f) We need the path of the package so we can copy it to `<applicationDirectory>/
 >>> sys.modules['a'].__path__
 ['/tmp/a']
 ```
-g) Result: Copy entire directory of `/tmp/a` to `<applicationDirectory>/opt/python/packages`
-
-**[DAN: Confirm that this results in `<applicationDirectory>/opt/python/packages/a`, that is `a` is copied (and its contents) to `<applicationDirectory>/opt/python/packages`, not just its contents.]. The use of 'of' is confusing.**
+g) Result: Copy entire directory `/tmp/a` to `<applicationDirectory>/opt/python/packages`.  This results in `<applicationDirectory>/opt/python/packages/a`.
 
 ## Example 2- Importing modules inside a namespace package
 
@@ -95,9 +93,6 @@ d) Even though the top-level package name is the same, we can see that they are 
 _NamespacePath(['test_common_namespace/package1/common_namespace', 'test_common_namespace/package2/common_namespace'])
 ```
 
-e) Result: Copy both `test_common_namespace/package1/common_namespace` and `test_common_namespace/package2/common_namespace` to `<applicationDirectory>/opt/python/packages`
-
-[DAN: Confirm this results in: 
+e) Result: Copy both `test_common_namespace/package1/common_namespace` and `test_common_namespace/package2/common_namespace` to `<applicationDirectory>/opt/python/packages`.  This results in: 
 * `<applicationDirectory>/opt/python/packages/common_namespace/modulep1.py`
 * `<applicationDirectory>/opt/python/packages/common_namespace/modulep2.py`
-]
