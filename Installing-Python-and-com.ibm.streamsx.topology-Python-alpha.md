@@ -79,6 +79,7 @@ Change directory to the top-level samples for the Python Application API.
 cd $HOME/toolkits/samples/python/topology
 ```
 
+### Hello World sample (standalone)
 For example run the Hello World sample in `hello_world.py`:
 
 ```
@@ -136,4 +137,24 @@ Hello
 World!
 Apr 18, 2016 10:35:31 AM com.ibm.streamsx.topology.internal.streams.InvokeStandalone$ProcessFuture get
 INFO: Standalone application completed: return code=0
+```
+
+### Publish Subscribe sample (distributed) 
+
+Run the publish subscribe sample, note any number of instances of the applications can be submitted as jobs:
+
+Build and submit a single copy of the publish application and the subscribe application.
+(Note: Ensure your Streams instance is running)
+
+```
+cd $HOME/toolkits/samples/python/topology/pubsub
+python3 publish.py
+python3 subscribe.py
+```
+
+Note that the bundles for the application are left in the current directory can be submitted directly to the instance, for example:
+
+```
+# Submit another copy of the subscribe application
+streamtool submitjob SubscribeSimple.SubscribeSimple.sab 
 ```
