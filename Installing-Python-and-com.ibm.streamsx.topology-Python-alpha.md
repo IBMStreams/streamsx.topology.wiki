@@ -53,7 +53,7 @@ Specifically the tar file: https://github.com/IBMStreams/streamsx.topology/relea
 
 ## Untar com.ibm.streamsx.topology archive
 
-I install my third-party toolkits under `$HOME/toolkits`, but almost any location will work. I do not recommend installing a non-product toolkit under a the IBM Streams product install (`$STREAMS_INSTALL`).
+I install my third-party toolkits under `$HOME/toolkits`, but almost any location will work. I do not recommend installing a non-product toolkit under the IBM Streams product install (`$STREAMS_INSTALL`).
 ```
 $ mkdir ~/toolkits
 $ cd toolkits
