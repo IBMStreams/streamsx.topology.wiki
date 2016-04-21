@@ -27,6 +27,8 @@ su
 # yum install openssl-devel
 ``` 
 
+See: http://stackoverflow.com/questions/22592686/compiling-python-3-4-is-not-copying-pip
+
 ## Build Python
 Now we are going to build Python from its source, the Python 3 documentation is at:  https://docs.python.org/3/using/unix.html#building-python
 
