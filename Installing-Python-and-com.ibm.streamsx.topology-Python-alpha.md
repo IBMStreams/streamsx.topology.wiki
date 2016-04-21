@@ -16,11 +16,21 @@ $ ls ~/Downloads
 Python-3.5.1.tar.xz
 $ tar xf ~/Downloads/Python-3.5.1.tar.xz
 ```
+## Install SSL packages
+
+CPython installs pip but requires SSL support which may be missing in your environment.
+The packages `openssl` and `openssl-devel` (might be known as `libssl-dev`) need to be installed.
+
+```
+su
+# yum install openssl
+# yum install openssl-devel
+``` 
 
 ## Build Python
 Now we are going to build Python from its source, the Python 3 documentation is at:  https://docs.python.org/3/using/unix.html#building-python
 
-**However**, we need to add two flags ``--enable-shared` and `--prefix=/usr` to `configure`.
+**However**, we need to add flags ``--enable-shared`,  `--prefix=/usr` and `--with-ensurepip=install` to `configure`.
 
 Also a symbolic link must be created after the `make install`.
 
@@ -28,7 +38,7 @@ Also a symbolic link must be created after the `make install`.
 $ # Become root to install Python 3 at the system location
 $ su
 $ cd Python-3.5.1
-$ ./configure --enable-shared --prefix=/usr
+$ ./configure --enable-shared --prefix=/usr --with-ensurepip=install
 $ make install
 $ ln -s /usr/lib/libpython3.5m.so.1.0 /usr/lib64/libpython3.5m.so.1.0
 $ # stop being root
