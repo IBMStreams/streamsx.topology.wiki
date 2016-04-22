@@ -26,8 +26,9 @@ su
 # yum install openssl
 # yum install openssl-devel
 ``` 
-
 See: http://stackoverflow.com/questions/22592686/compiling-python-3-4-is-not-copying-pip
+
+If you are working on a Redhat machine, and do not have access to the openssl or openssl-devel packages, [this guide](http://cutler.io/2012/07/installing-centos-packages-on-red-hat-enterprise-linux/) can walk you through adding the CentOS yum repositories.
 
 ## Build Python
 Now we are going to build Python from its source, the Python 3 documentation is at:  https://docs.python.org/3/using/unix.html#building-python
