@@ -33,6 +33,9 @@ This wiki contains the notes from my exploration of using Python 2.7 instead of 
     +#2.7 @enum.unique
     +class CommonSchema(enum()):
 
+
+* Note: Python 3.4 enums in 2.7: https://pypi.python.org/pypi/enum34  and  http://stackoverflow.com/questions/36932/how-can-i-represent-an-enum-in-python
+
 * queue package is Queue
     com.ibm.streamsx.topology/opt/python/packages/streamsx/topology/topology.py
     @@ -7,9 +7,9 @@ from streamsx.topology import schema
