@@ -1,6 +1,21 @@
 # Exploration of using Python 2.7 instead of Python 3.5 
 This wiki contains the notes from my exploration of using Python 2.7 instead of the dependency on Python 3.5
 
+## Test Status
+Currently running ant target **test.application.api** in test/python
+Running 23 tests with 2 failures
+### ERROR: test_TopologyImportCommonNamespacePackage (__main__.TestTopologyMethods)
+     [exec] Traceback (most recent call last):
+     [exec]   File "test1.py", line 199, in test_TopologyImportCommonNamespacePackage
+     [exec]     import common_namespace.module1
+     [exec] ImportError: No module named common_namespace.module1
+
+### ERROR: test_TopologyImportNamespacePackage (__main__.TestTopologyMethods)
+     [exec] Traceback (most recent call last):
+     [exec]   File "test1.py", line 185, in test_TopologyImportNamespacePackage
+     [exec]     from test_namespace_package.test_subpackage import test_module as test_ns_module
+     [exec] ImportError: No module named test_namespace_package.test_subpackage
+
 ## Discovery/Changes so far
 ### Python differences
 * encoding parameter on tempfile.NamedTemporaryFile() is not valid
