@@ -2,8 +2,8 @@
 This wiki contains the notes from my exploration of using Python 2.7 instead of the dependency on Python 3.5
 
 ## Test Status
-Currently running ant target **test.application.api** in test/python
-Running 23 tests with 2 failures
+Currently running ant target **test.application.api** in test/python -- 23 tests with 2 failures. The two failures are both related to **"import"** differences. 
+
 ### ERROR: test_TopologyImportCommonNamespacePackage (__main__.TestTopologyMethods)
      [exec] Traceback (most recent call last):
      [exec]   File "test1.py", line 199, in test_TopologyImportCommonNamespacePackage
