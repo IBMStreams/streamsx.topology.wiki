@@ -79,3 +79,38 @@ This wiki contains the notes from my exploration of using Python 2.7 instead of 
     -        self.items = queue.Queue()
     +        self.items = Queue.Queue()
 
+* python vs python3
+    test/python/build.xml
+    changed to use python instead of python3
+
+    com.ibm.streamsx.topology/opt/python/templates/common/pyversion.sh
+    changed to use python-config instead of python3-config
+
+    com.ibm.streamsx.topology/opt/python/include/splpy.h
+    @@ -53,12 +53,14 @@ namespace streamsx {
+         */
+     inline void pyAttributeFromPyObject(SPL::rstring & attr, PyObject * value) {
+           Py_ssize_t size = 0;
+    -      char * bytes = PyUnicode_AsUTF8AndSize(value, &size);          
+    +      // 2.7 char * bytes = PyUnicode_AsUTF8AndSize(value, &size);          
+    +      PyObject *utf8String = PyUnicode_AsUTF8String(value); 
+    +      char *bytes = PyString_AsString(utf8String); 
+           if (bytes == 0) {
+              SPLAPPTRC(L_ERROR, "Python can't convert to UTF-8!", "python");
+              throw;
+           }
+    -      attr.assign((const char *)bytes, (size_t) size);
+    +      attr.assign((const char *)bytes, strlen((const char *)bytes)); 
+         }
+ 
+         /**************************************************************/
+    @@ -162,7 +164,8 @@ namespace streamsx {
+             }
+ 
+ 
+    -        std::string pyLib("libpython3.5m.so");
+    +        //2.7 std::string pyLib("libpython3.5m.so");
+    +        std::string pyLib("libpython2.7.so");
+             char * pyHome = getenv("PYTHONHOME");
+             if (pyHome != NULL) {
+                 std::string wk(pyHome);
