@@ -34,6 +34,7 @@ runtime | string | Runtime for operator (if known) (optional): `spl.java` SPL Ja
 parameters | object | Object with key,value pairs with key being the parameter name, value is a Parameter value object
 config | object | [Operator configuration object](#operator-configuration-object)
 lowlatencyTag | string | Operators with the same id are part of the same low latency region and must be fused together. (optional) (pending rename to lowLatencyRegion and move to Operator Placement object)
+autonomous | boolean | True if the operator starts a autonomous region (optional). |
 
 ## Output Port object
 Attribute | Type    |Value
