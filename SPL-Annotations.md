@@ -1,11 +1,11 @@
 SPL annotations are used to preserve information about the actual application (implemented in Python/Java/Scala) in the SPL graph.
 
-An operator can have multiple `@spl.note` annotations, the approach is to use the `id` value to indicate what the note represents. `id` values used start with `__spl_` as a unofficial claimed namespace. `text` is usually a representation of a JSON object unless it is clear only a single value is ever needed.
+An operator can have multiple `@spl_note` annotations, the approach is to use the `id` value to indicate what the note represents. `id` values used start with `__spl_` as a unofficial claimed namespace. `text` is usually a representation of a JSON object unless it is clear only a single value is ever needed.
 
 Examples are shown as SPL code, thus text values are shown as SPL string literals.
 
 ## Source location
-An operator may be annotated with an `@spl.note` that provides information about the applications source the operator corresponds to.
+An operator may be annotated with an `@spl_note` that provides information about the applications source the operator corresponds to.
 * `id=__spl_sourcelocation`
 * text=String representation of a single JSON object or array of JSON objects containing these properties. Note each property is optional.
   * `file: source file name`
@@ -20,13 +20,14 @@ Example
 ```
 
 ## Stream type
-An operator may be annotated with multiple `@spl.note` that provide information native type of the stream.
+An operator may be annotated with multiple `@spl_note` that provide information about native type of its output ports.
 
-Note that only a subset of ports might have this annotation.
+Note that only a subset of output ports might have this annotation.
 
 * `id=__spl_nativeType_output_N` - where N is the index of the output port.
 * `text=native type name`.
 
 Example:
 ```
+@spl_note(id="__spl_nativeType_output_0", text="class vwap.VWapT")
 ```
