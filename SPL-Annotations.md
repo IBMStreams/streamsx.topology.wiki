@@ -2,6 +2,8 @@ SPL annotations are used to preserve information about the actual application (i
 
 An operator can have multiple `@spl.note` annotations, the approach is to use the `id` value to indicate what the note represents. 'id` values used start with `__spl_` as a unofficial claimed namespace. `text` is usually a representation of a JSON object unless it is clear only a single value is ever needed.
 
+Examples are shown as SPL code, thus text values are shown as SPL string literals.
+
 ## Source location
 An operator may be annotated with an `@spl.note` that provides information about the applications source the operator corresponds to.
 * `id=__spl_sourcelocation`
