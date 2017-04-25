@@ -24,7 +24,7 @@ An operator may be annotated with multiple `@spl_note` that provide information 
 
 Note that only a subset of output ports might have this annotation.
 
-* `id=__spl_nativeType_output_N` - where N is the index of the output port.
+* `id=__spl_nativeType_output_N` - where N is the numeric index (starting at 0) of the output port.
 * `text=native type name`.
 
 Example:
