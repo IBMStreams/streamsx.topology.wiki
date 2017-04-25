@@ -1,6 +1,6 @@
 SPL annotations are used to preserve information about the actual application (implemented in Python/Java/Scala) in the SPL graph.
 
-An operator can have multiple `@spl.note` annotations, the approach is to use the `id` value to indicate what the note represents. 'id` values used start with `__spl_` as a unofficial claimed namespace. `text` is usually a representation of a JSON object unless it is clear only a single value is ever needed.
+An operator can have multiple `@spl.note` annotations, the approach is to use the `id` value to indicate what the note represents. `id` values used start with `__spl_` as a unofficial claimed namespace. `text` is usually a representation of a JSON object unless it is clear only a single value is ever needed.
 
 Examples are shown as SPL code, thus text values are shown as SPL string literals.
 
