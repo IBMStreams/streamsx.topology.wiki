@@ -43,7 +43,7 @@ Single annotation for an operator invocation that provides graph layout hints fo
       * `id` - String - Group identifier, not displayed. All operators with this id can be grouped together as a single operator.
       * `name` - String - Name to display as operator invocation name.
       * `kind` - String - Operator kind to use when operator is part of a group (e.g. `Publish`) and is being displayed as a group.
-   * `names`: Json object mapping physical names to logical names (strings) . Logical names are provided by the user, physical names are SPL identifiers (e.g. stream names)).
+   * `names`: Json object mapping physical names to logical names (strings) . Logical names are provided by the user, physical names are SPL identifiers (e.g. stream names)). If an SPL operator invocation name or stream name exists in this map then the original name should be displayed, otherwise the actual SPL identifier is used.
 
 Note a layout can contain any mix of the top level attributes, e.g. `kind` and `names`.
 
