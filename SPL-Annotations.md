@@ -31,3 +31,32 @@ Example:
 ```
 @spl_note(id="__spl_nativeType_output_0", text="class vwap.VWapT")
 ```
+
+## Layout hints
+Single annotation for an operator invocation that provides graph layout hints for visualization tools in order to have the flow graph better represent the application the user developed.
+
+* `id=__spl_layout`
+* `text=` String representation of a single JSON object, top-level attributes are optional.
+   * `hidden` - Boolean indicating the operator invocation is to be hidden (true==hidden). Typically because it is inserted into the graph as an implementation detail, e.g. hash adder.
+   * `kind` - String - Operator kind to use instead of SPL kind (e.g. `ParDo`) - optional, display defaults to SPL operator kind
+   * `group` - JSON object used to group operators together as a single entity (as a single node in the graph). If group exists then it should contain all its attributes and they are expected to be the same for a given group id.
+      * `id` - String - Group identifier, not displayed. All operators with this id can be grouped together as a single operator.
+      * `name` - String - Name to display as operator invocation name.
+      * `kind` - String - Operator kind to use when operator is part of a group (e.g. `Publish`) and is being displayed as a group.
+   * `names`: Json object mapping physical names to logical names (strings) . Logical names are provided by the user, physical names are SPL identifiers (e.g. stream names)).
+
+Note a layout can contain any mix of the top level attributes, e.g. `kind` and `names`.
+
+Example:
+
+```
+# Hidden operator
+@spl_note(id="__spl_layout", text='{"hidden":true}')
+
+# Grouped operator with simplified name to be shown when not grouped.
+@spl_note(id="__spl_layout", text='{"kind":"Filter", "group": {"id":"xzy1", "kind": "SmartFilter", name="OutOfRangeTemps"}}')
+
+# INfo about name (physical representation of the chinese characters is made up)
+@spl_note(id="__spl_layout", text='{"names": {"Buses_3":"Buses", "uX1234uX9221", "总线"}}')
+```
+  
