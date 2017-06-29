@@ -56,7 +56,7 @@ Example:
 # Grouped operator with simplified name to be shown when not grouped.
 @spl_note(id="__spl_layout", text='{"kind":"Filter", "group": {"id":"xzy1", "kind": "SmartFilter", name="OutOfRangeTemps"}}')
 
-# INfo about name (physical representation of the chinese characters is made up)
+# Info about names that were remapped (physical representation of the chinese characters is made up)
 @spl_note(id="__spl_layout", text='{"names": {"Buses_3":"Buses", "uX1234uX9221", "总线"}}')
 ```
   
