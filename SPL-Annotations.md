@@ -12,7 +12,7 @@ An operator may be annotated with an `@spl_note` that provides information about
   * `class: class name`
   * `method : method name` - Method or function call the api.method was invoked from.
   * `line: line number in source file` - this is line that the api method was invoked
-  * `topology.method: api method` - The API method used by the application, probably should be renamed to `api.method`.
+  * `api.method: api method` - The API method used by the application, e.g. `map`, `publish`, etc.
 
 Example
 ```
