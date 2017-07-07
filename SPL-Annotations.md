@@ -47,6 +47,10 @@ Single annotation for an operator invocation that provides graph layout hints fo
 
 Note a layout can contain any mix of the top level attributes, e.g. `kind` and `names`.
 
+Note a layout hint can be applied to an SPL composite
+  * As a group - meaning the composite is to be shown as a single node. The composite may be grouped with other invocations.
+  * As hidden, meaning all the operators in the composite (and the composite itself) are hidden.
+
 Example:
 
 ```
