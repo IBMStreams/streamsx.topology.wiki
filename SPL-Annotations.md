@@ -40,7 +40,7 @@ Single annotation for an operator invocation that provides graph layout hints fo
    * `hidden` - Boolean indicating the operator invocation is to be hidden (true==hidden). Typically because it is inserted into the graph as an implementation detail, e.g. hash adder. Optional, when not present operator should be displayed.
    * `kind` - String - Operator kind to use instead of SPL kind (e.g. `ParDo`) - optional, display defaults to SPL operator kind
    * `group` - JSON object used to group operators together as a single entity (as a single node in the graph). If group exists then it should contain all its attributes and they are expected to be the same for a given group id.
-      * `id` - String - Group identifier, not displayed. All operators with this id can be grouped together as a single operator.
+      * `id` - String - Group identifier, not displayed. All operators with this id can be grouped together as a single operator. `id`s are unique within an app.
       * `name` - String - Name to display as operator invocation name.
       * `kind` - String - Operator kind to use when operator is part of a group (e.g. `Publish`) and is being displayed as a group.
    * `names`: Json object mapping physical names to logical names (strings) . Logical names are provided by the user, physical names are SPL identifiers (e.g. stream names)). If an SPL operator invocation name or stream name exists in this map then the original name should be displayed, otherwise the actual SPL identifier is used.
