@@ -19,8 +19,11 @@ Example
 @spl_note(id="__spl_sourcelocation", text="{\"file\":\"quick.py\",\"method\":\"main\",\"line\":15,\"topology.method\":\"source\"}")
 ```
 
-## Stream type
-An operator may be annotated with multiple `@spl_note` that provide information about native type of its output ports.
+## Stream type DO NOT USE
+
+WILL BE CHANGED - DO NOT USE
+
+An operator may be annotated with multiple `@spl_note` that provide information about native type of its output ports. ~~
 
 Note that only a subset of output ports might have this annotation.
 
