@@ -16,7 +16,7 @@ An operator may be annotated with an `@spl_note` that provides information about
 
 Example
 ```
-@spl_note(id="__spl_sourcelocation", text="{\"file\":\"quick.py\",\"method\":\"main\",\"line\":15,\"topology.method\":\"source\"}")
+@spl_note(id="__spl_sourcelocation", text="{\"file\":\"quick.py\",\"method\":\"main\",\"line\":15,\"api.method\":\"source\"}")
 ```
 
 ## Stream type DO NOT USE
