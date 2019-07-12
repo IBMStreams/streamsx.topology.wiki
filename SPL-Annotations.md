@@ -69,7 +69,7 @@ Example:
 
 ## Annotated view mapping hints
 
-Single annotation for an operator invocation that provides graph view mapping hints for visualization tools in order to have the flow graph better represent the application the user developed. In certain cases, we may want to associate an annotated view with a different operator.
+An operator may be annotated with multiple `@__spl_mapView` annotations that provide graph view mapping hints for visualization tools in order to have the flow graph better represent the application the user developed. In certain cases, we may want to associate an annotated view with a different operator.
 
 * `inputPortIndex` - Integer - Input port index to map to
 * `viewName` - String - Name of the view
