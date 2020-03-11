@@ -66,15 +66,3 @@ Example:
 # Info about names that were remapped (physical representation of the chinese characters is made up)
 @spl_note(id="__spl_layout", text='{"names": {"Buses_3":"Buses", "uX1234uX9221":"总线"}}')
 ```
-
-## Annotated view mapping hints
-
-An operator may be annotated with multiple `@__spl_mapView` annotations that provide graph view mapping hints for visualization tools in order to have the flow graph better represent the application the user developed. In certain cases, we may want to associate an annotated view with a different stream.
-
-* `inputPortIndex` - Integer - Input port index to map to
-* `viewName` - String - Name of the view
-
-Example:
-```
-@__spl_mapView(inputPortIndex=0, viewName="RollingAverage")
-```
