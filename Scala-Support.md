@@ -18,7 +18,7 @@ object:
     object FizzBuzzScala {
       def main(args: Array[String]) {
       val topology = new Topology("FizzBuzzScala")
-This is from the FizzBuzzScala sample application, its full source is here - https://github.com/IBMStreams/streamsx.topology/blob/master/samples/scala/src/games/FizzBuzzScala.scala
+This is from the FizzBuzzScala sample application, its full source is here - https://github.com/IBMStreams/streamsx.topology/blob/develop/samples/scala/src/games/FizzBuzzScala.scala
 
 Then source streams are created, here a single stream of type `TStream[Long]` containing integral values is created using a utility method:
 
